@@ -1,0 +1,44 @@
+#include <stdio.h>
+
+void decimalToBinary(int n) {
+    int biner[32];
+    int i = 0;
+
+    if (n == 0) {
+        printf("0000");
+        return;
+    }
+
+    while (n > 0) {
+        biner[i] = n % 2;
+        n /= 2;
+        i++;
+    }
+
+    int count = 0;
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%d", biner[j]);
+        count++;
+        if (count % 4 == 0 && j != 0) {
+            printf(" ");
+        }
+    }
+}
+
+int main() {
+    int desimal;
+
+    printf("Masukkan bilangan desimal: ");
+    scanf("%d", &desimal);
+
+    printf("Biner: ");
+    decimalToBinary(desimal);
+
+    if (desimal % 2 == 0) {
+        printf("\nBilangan ini Genap.\n");
+    } else {
+        printf("\nBilangan ini Ganjil.\n");
+    }
+
+    return 0;
+}
